@@ -101,15 +101,38 @@
             "figureTone": "accent"
           }
         }
+      },
+      "overrides": {
+        "light": {
+          "chrome": "#1d4ed8",
+          "chromeText": "#ffffff",
+          "chromeAccent": "#bfdbfe"
+        },
+        "dark": {
+          "chrome": "#1e40af",
+          "chromeText": "#ffffff",
+          "chromeAccent": "#bfdbfe"
+        }
       }
     },
     "layout": {
       "left": {
         "hidden": false,
-        "width": "320px",
-        "title": "Dataset",
+        "width": "340px",
+        "title": "Dataset filters",
         "collapsed": false,
         "blocks": [
+          {
+            "type": "selector",
+            "id": "basin-filter",
+            "title": "Filter by primary basin",
+            "source": {
+              "layerId": "file-like:outputs-datasets-merged-nitrate-monitoring-stations-annual-no3-n-trend-38df6e06-geojson"
+            },
+            "field": "PrimaryBasin",
+            "control": "dropdown",
+            "limit": 100
+          },
           {
             "type": "kpi",
             "id": "stations-count",
@@ -146,21 +169,33 @@
             "groupBy": "PrimaryBasin",
             "statistic": "count",
             "shape": "bar",
-            "limit": 8,
+            "limit": 24,
             "autoPoll": false
           }
         ]
       },
       "right": {
         "hidden": false,
-        "width": "420px",
-        "title": "Station nitrate trend",
+        "width": "360px",
+        "title": "Selection and filters",
         "collapsed": false,
         "blocks": [
           {
             "type": "customMount",
-            "id": "station-trend",
-            "title": "Click a station"
+            "id": "station-controls",
+            "title": "Select stations"
+          }
+        ]
+      },
+      "footer": {
+        "hidden": false,
+        "height": "320px",
+        "title": "NO3-N line chart",
+        "collapsed": false,
+        "blocks": [
+          {
+            "type": "customMount",
+            "id": "station-trend"
           }
         ]
       }
@@ -190,28 +225,25 @@
     "behaviors": [
       {
         "id": "station-nitrate-trend",
-        "label": "Station nitrate trend line chart",
-        "bundlePath": "./runtime/behaviors/station-nitrate-trend-145b81364b3d7d0f.js",
-        "sourceSha256": "145b81364b3d7d0fa52c308770ddb3edbc821d4ead8b1cf08fd9d67d930a1219",
-        "modulePaths": [],
+        "label": "Right controls with start and end year selections",
+        "bundlePath": "./runtime/behaviors/station-nitrate-trend-d1c67cf8e48532b2.js",
+        "sourceSha256": "d1c67cf8e48532b2dfae7352bcd8f70aa7a08776c16f8a0cb27a38076518070c",
+        "modulePaths": [
+          "esri/layers/GraphicsLayer",
+          "esri/widgets/Sketch/SketchViewModel"
+        ],
         "config": {
           "layerId": "file-like:outputs-datasets-merged-nitrate-monitoring-stations-annual-no3-n-trend-38df6e06-geojson"
         },
         "mounts": [
+          "station-controls",
           "station-trend"
         ],
-        "ownedLayerIds": [],
-        "interactions": [
-          {
-            "id": "station-trend-click",
-            "trigger": {
-              "type": "feature-click",
-              "layerId": "file-like:outputs-datasets-merged-nitrate-monitoring-stations-annual-no3-n-trend-38df6e06-geojson"
-            },
-            "actionId": "show-station-trend"
-          }
+        "ownedLayerIds": [
+          "nitrate-selection-sketch-layer"
         ],
-        "installedAt": "2026-11-27T20:35:38.281Z"
+        "interactions": [],
+        "installedAt": "2026-11-27T21:11:12.831Z"
       }
     ]
   },

@@ -1,7 +1,7 @@
 {
   "kind": "arcgis-nova-deployable-app",
   "version": "0.1",
-  "generatedAt": "2026-11-27T20:39:18.920Z",
+  "generatedAt": "2026-11-27T21:18:55.273Z",
   "title": "Nitrate Monitoring Station Trends",
   "authMode": "public",
   "entry": "index.html",
